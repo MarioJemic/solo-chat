@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Solo Chat</title>
+<!--
+  Invite and download page (PROTOCOL.md 3a). One file, two homes:
+  - GitHub Pages at <site>/i/ (the CFG below as written);
+  - the phone's own "Podijeli aplikaciju" server, which replaces the CFG line with local values.
+  The invite code is in location.hash, which browsers never send to a server. This page loads nothing
+  from anywhere else, so nobody but this page sees the code, until the visitor taps the Google Play
+  button: that link carries the code as the Play install referrer (DESIGN.md 6.1a, Mario 2.12.2026).
+-->
+<style>
+body{font-family:system-ui,sans-serif;max-width:32rem;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#1f2937}
+h1{color:#0f766e;margin-bottom:.2rem}
+.b{display:block;text-align:center;background:#0f766e;color:#fff;padding:1rem;border-radius:.75rem;text-decoration:none;font-size:1.15rem;margin:1rem 0}
+.o{background:#fff;color:#0f766e;border:2px solid #0f766e}
+.inv{background:#f0fdfa;border:1px solid #99f6e4;border-radius:.75rem;padding:.8rem 1rem;margin:1rem 0}
+code{word-break:break-all;font-size:.8rem;background:#f1f5f9;padding:.2rem .3rem;border-radius:.3rem}
+small{color:#64748b}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<script>
+const CFG = {"play": "https://play.google.com/store/apps/details?id=app.solochat", "join": "https://play.google.com/apps/internaltest/4700757298331248163", "label": "Instaliraj s Google Playa", "offline": false, "fingerprint": "11:CB:06:E1:45:D5:53:6B:E8:B3:D2:97:48:39:B2:87:4A:1A:5A:D0:B2:9C:98:62:CC:DD:B0:4B:A3:A4:5E:8B"};
+</script>
+<h1>Solo Chat</h1>
+<p>Chat bez računa i bez broja telefona. Poruke su šifrirane od mobitela do mobitela.</p>
+<p id="offline" hidden><small>Ovu stranicu ti poslužuje mobitel pored tebe, bez interneta.</small></p>
+
+<div id="invite" class="inv" hidden>
+  <strong id="who"></strong> te poziva da razgovarate u Solo Chatu.
+  <a id="open" class="b o" href="#">Već imam Solo Chat: otvori</a>
+  <small>Tek instalirao? Vrati se na ovu stranicu i dodirni gumb iznad, ili ponovno skeniraj QR kod u aplikaciji.</small>
+</div>
+
+<a id="dl" class="b" href="#">Preuzmi Solo Chat</a>
+<ol id="apkSteps">
+  <li>Preuzmi i otvori datoteku.</li>
+  <li>Ako Android pita, dozvoli instalaciju iz ovog izvora (preglednika).</li>
+  <li>Instaliraj i otvori aplikaciju.</li>
+</ol>
+<ol id="playSteps" hidden>
+  <li>Instaliraj s Google Playa.</li>
+  <li>Otvori aplikaciju i upiši nadimak: osoba koja te pozvala odmah ti je u kontaktima.</li>
+</ol>
+<p id="join" hidden><small>Aplikacija je još u testiranju: ako je Play ne nađe, prvo se
+<a id="joinLink" href="#">pridruži testiranju</a> (samo pozvane adrese), pa se vrati na ovu stranicu.</small></p>
+<p><small>Otisak potpisa (SHA-256), mora biti isti kao na mobitelu osobe koja te poziva
+(Solo Chat → Podijeli aplikaciju):</small><br><code id="fpr"></code></p>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  $("dl").href = CFG.play || CFG.apk;
+  $("dl").textContent = CFG.label;
+  $("fpr").textContent = CFG.fingerprint;
+  $("offline").hidden = !CFG.offline;
+  if (CFG.play) { $("apkSteps").hidden = true; $("playSteps").hidden = false; }
+  if (CFG.join) { $("joinLink").href = CFG.join; $("join").hidden = false; }
+
+  let code = location.hash.slice(1);
+  try { code = decodeURIComponent(code); } catch (e) {}
+  if (!code.startsWith("SOLO1:")) return;
+  // Play hands the referrer to the new install, which adds the contact by itself (DESIGN.md 6.1a).
+  // This is the one place the code leaves the page: it goes to Google Play inside the link.
+  if (CFG.play) $("dl").href = CFG.play + "&referrer=" + encodeURIComponent(code);
+
+  // Nickname from the card: bytes(signedPart) = len(4) + [version(1), str(nick) = len(4) + UTF-8, ...].
+  // Shown only as a hint; the app checks the signature.
+  let nick = "Netko";
+  try {
+    const b64 = code.slice(6).replace(/-/g, "+").replace(/_/g, "/");
+    const bin = atob(b64 + "===".slice((b64.length + 3) % 4));
+    const u8 = Uint8Array.from(bin, c => c.charCodeAt(0));
+    const dv = new DataView(u8.buffer);
+    const len = dv.getInt32(5);
+    if (u8[4] === 1 && len > 0 && len <= 128) nick = new TextDecoder().decode(u8.slice(9, 9 + len));
+  } catch (e) {}
+  $("who").textContent = nick;
+  $("open").href = "solochat://add#" + code;
+  $("invite").hidden = false;
+
+  // The new install finds the invite in the clipboard and offers to add the contact.
+  function copy(t) {
+    try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t); return; } } catch (e) {}
+    const a = document.createElement("textarea");
+    a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.appendChild(a); a.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    a.remove();
+  }
+  $("dl").addEventListener("click", () => copy(code));
+})();
+</script>
+</body>
+</html>
