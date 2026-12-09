@@ -11,13 +11,13 @@ h1{color:#0f766e}h2{margin-top:2rem}
 </head>
 <body>
 <h1>Solo Chat: pravila privatnosti</h1>
-<p>Vrijedi od 1. 12. 2026.</p>
+<p>Vrijedi od 9. 12. 2026.</p>
 <p>Solo Chat je aplikacija za razgovor bez računa i bez broja telefona. Poruke idu izravno s mobitela na
 mobitel, šifrirane od kraja do kraja. Nemamo poslužitelje koji primaju ili spremaju tvoje poruke.</p>
 <h2>Što aplikacija ne prikuplja</h2>
 <ul>
 <li>Ne traži ime, e-adresu, broj telefona ni račun.</li>
-<li>Ne šalje nama ni trećima podatke o korištenju, lokaciju, kontakte iz imenika ni oglasne identifikatore.</li>
+<li>Ne šalje nama ni trećima podatke o korištenju, kontakte iz imenika ni oglasne identifikatore. Lokaciju šalje samo ako sam uključiš zraku na globusu (vidi niže), i to samo približnu.</li>
 <li>Nema analitike, oglasa ni praćenja.</li>
 </ul>
 <h2>Što ostaje na tvom mobitelu</h2>
@@ -34,21 +34,28 @@ vidljivost traje.</li>
 <li>Ako aplikaciju instaliraš gumbom "Instaliraj s Google Playa" na stranici pozivnice, pozivnica (nadimak, kratki
 kod, javni ključ i adrese osobe koja te poziva) prolazi kroz Google Play, da bi je aplikacija nakon instalacije
 pročitala i odmah dodala kontakt. Bez tog gumba pozivnica ne napušta stranicu.</li>
+<li><strong>Globus (neobavezno, zadano isključeno).</strong> Kad uključiš "Upali moju zraku", aplikacija uzima
+približnu lokaciju i zaokruži je na područje od oko 55 km. To područje šalje tvojim kontaktima kroz šifriranu vezu.
+Isto područje šalje i našoj bazi na Supabaseu (EU, Frankfurt) pod nasumičnom oznakom koja se mijenja svaki dan, bez
+nadimka, ključa ili ikakvog identiteta, i uvijek kroz Tor, pa baza ne vidi tvoju IP adresu. Zapis se briše nakon
+24 sata, a odmah kad zraku ugasiš. Drugi korisnici vide samo broj zraka po području; područje s manje od 5 ljudi
+prikazuje se samo kao dio puno većeg područja (oko 550 km).</li>
 </ul>
 <h2>Dozvole</h2>
 <p>Kamera (skeniranje QR koda), Bluetooth i Wi-Fi uređaji u blizini ("Vidljiv" i pronalaženje ljudi u blizini),
-obavijesti (nove poruke) i rad u prvom planu (primanje poruka dok je ekran ugašen). Ništa od toga se ne šalje nama.</p>
+približna lokacija (samo za zraku na globusu, ako je uključiš), obavijesti (nove poruke) i rad u prvom planu (primanje poruka dok je ekran ugašen). Ništa od toga se ne šalje nama.</p>
 <h2>Kontakt</h2>
 <p>Pitanja o privatnosti: preko stranice za podršku u Google Playu.</p>
 
 <hr>
 <h1 lang="en">Solo Chat: privacy policy</h1>
 <div lang="en">
-<p>Effective 1 December 2026.</p>
+<p>Effective 9 December 2026.</p>
 <p>Solo Chat is a chat app without accounts or phone numbers. Messages travel directly from phone to phone,
 end-to-end encrypted. We run no servers that receive or store your messages.</p>
-<p><strong>We collect nothing.</strong> The app does not ask for a name, email, phone number or account, and it
-does not send usage data, location, address-book contacts or advertising identifiers to us or to anyone else.
+<p><strong>We collect almost nothing.</strong> The app does not ask for a name, email, phone number or account, and it
+does not send usage data, address-book contacts or advertising identifiers to us or to anyone else. Location is
+sent only if you turn on your ray on the globe (below), and only approximately.
 There are no analytics, ads or tracking.</p>
 <p><strong>On your phone:</strong> the nickname you choose, your keys, contacts, messages and files are stored only
 on your phone, encrypted with a key from the Android Keystore. Uninstalling the app deletes everything.</p>
@@ -60,8 +67,14 @@ encrypted messages it cannot read. If you install the app with the "Install from
 page, the invite (the inviter's nickname, short code, public key and addresses) passes through Google Play so the
 app can read it after installation and add the contact right away; without that button the invite never leaves
 the page.</p>
+<p><strong>Globe (optional, off by default):</strong> when you turn on "my ray", the app takes your approximate
+location and rounds it to an area of about 55 km. It sends that area to your contacts over the encrypted
+connection, and to our database on Supabase (EU, Frankfurt) under a random tag that changes every day, with no
+nickname, key or other identity, always through Tor, so the database does not see your IP address. The record is
+deleted after 24 hours, and at once when you turn the ray off. Other users see only the number of rays per area;
+an area with fewer than 5 people is shown only as part of a much larger area (about 550 km).</p>
 <p><strong>Permissions:</strong> camera (QR codes), Bluetooth and nearby Wi-Fi devices (nearby discovery),
-notifications (new messages) and a foreground service (receiving messages while the screen is off). None of
+approximate location (only for your ray on the globe, if you turn it on), notifications (new messages) and a foreground service (receiving messages while the screen is off). None of
 this is sent to us.</p>
 <p><strong>Contact:</strong> through the support link on Google Play.</p>
 </div>
