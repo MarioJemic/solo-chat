@@ -11,7 +11,7 @@ h1{color:#0f766e}h2{margin-top:2rem}
 </head>
 <body>
 <h1>Solo Chat: pravila privatnosti</h1>
-<p>Vrijedi od 9. 12. 2026.</p>
+<p>Vrijedi od 28. 12. 2026.</p>
 <p>Solo Chat je aplikacija za razgovor bez računa i bez broja telefona. Poruke idu izravno s mobitela na
 mobitel, šifrirane od kraja do kraja. Nemamo poslužitelje koji primaju ili spremaju tvoje poruke.</p>
 <h2>Što aplikacija ne prikuplja</h2>
@@ -40,6 +40,14 @@ Isto područje šalje i našoj bazi na Supabaseu (EU, Frankfurt) pod nasumičnom
 nadimka, ključa ili ikakvog identiteta, i uvijek kroz Tor, pa baza ne vidi tvoju IP adresu. Zapis se briše nakon
 24 sata, a odmah kad zraku ugasiš. Drugi korisnici vide samo broj zraka po području; područje s manje od 5 ljudi
 prikazuje se samo kao dio puno većeg područja (oko 550 km).</li>
+<li><strong>Buđenje.</strong> Od izdanja 33 aplikacija kod Googlea (Firebase Cloud Messaging), a u inačici iz AppGalleryja kod
+Huaweija (HUAWEI Push Kit), prijavi mobitel za prazne pingove i dobije push adresu. Google odnosno Huawei zato znaju da mobitel ima Solo
+Chat, vide njegovu IP adresu kao i kod drugih aplikacija s obavijestima te vrijeme svakog pinga. Ne saznaju tko te traži,
+tvoj nadimak ni sadržaj poruka. Tvoji kontakti dobiju samo zapečaćenu ulaznicu iz koje push adresu može pročitati
+jedino naš poslužitelj na Supabaseu (EU, Frankfurt). Kad te kontakt treba, pošalje mu je kroz Tor, a on proslijedi ping i
+push adresu ne sprema. Čuva samo nečitljive otiske (hash): opozvanih ulaznica trajno, a za ograničenje broja pingova
+kratko; brišu se pri prvom pingu nakon sat vremena. Buđenje je zadano uključeno; isključiš ga u Ja → "Buđenje" i tada se
+push adresa briše, a ulaznice prestaju vrijediti.</li>
 </ul>
 <h2>Dozvole</h2>
 <p>Kamera (skeniranje QR koda), Bluetooth i Wi-Fi uređaji u blizini ("Vidljiv" i pronalaženje ljudi u blizini),
@@ -50,7 +58,7 @@ približna lokacija (samo za zraku na globusu, ako je uključiš), obavijesti (n
 <hr>
 <h1 lang="en">Solo Chat: privacy policy</h1>
 <div lang="en">
-<p>Effective 9 December 2026.</p>
+<p>Effective 28 December 2026.</p>
 <p>Solo Chat is a chat app without accounts or phone numbers. Messages travel directly from phone to phone,
 end-to-end encrypted. We run no servers that receive or store your messages.</p>
 <p><strong>We collect almost nothing.</strong> The app does not ask for a name, email, phone number or account, and it
@@ -73,6 +81,14 @@ connection, and to our database on Supabase (EU, Frankfurt) under a random tag t
 nickname, key or other identity, always through Tor, so the database does not see your IP address. The record is
 deleted after 24 hours, and at once when you turn the ray off. Other users see only the number of rays per area;
 an area with fewer than 5 people is shown only as part of a much larger area (about 550 km).</p>
+<p><strong>Wake-up:</strong> from release 33 the app registers the phone for empty pings with Google (Firebase Cloud Messaging) or, in the
+AppGallery version, with Huawei (HUAWEI Push Kit), and gets a push address. Google or Huawei therefore know that the phone has Solo Chat, see its
+IP address as with any app that has notifications, and the time of each ping. They do not learn who wants to reach you,
+your nickname or any message. Your contacts get only a sealed ticket; the push address in it can be read only by
+our server on Supabase (EU, Frankfurt). A contact who needs you sends it there through Tor; the server passes on
+the ping and does not store the push address. It keeps only unreadable fingerprints (hashes): of revoked tickets
+permanently, and for limiting the number of pings briefly, deleted at the first ping after an hour. Wake-up is on by
+default; turn it off under Me → "Wake-up", and the push address is deleted and the tickets stop working.</p>
 <p><strong>Permissions:</strong> camera (QR codes), Bluetooth and nearby Wi-Fi devices (nearby discovery),
 approximate location (only for your ray on the globe, if you turn it on), notifications (new messages) and a foreground service (receiving messages while the screen is off). None of
 this is sent to us.</p>
